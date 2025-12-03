@@ -1,0 +1,65 @@
+turso config set token "eyJhbGciOiJSUzI1NiIsImNhdCI6ImNsX0I3ZDRQRDIyMkFBQSIsImtpZCI6Imluc18yYzA4R3ZNeEhYMlNCc3l0d2padm95cEdJeDUiLCJ0eXAiOiJKV1QifQ.eyJleHAiOjE3NTYxNTM3NDEsImlhdCI6MTc1NTU0ODk0MSwiaXNzIjoiaHR0cHM6Ly9jbGVyay50dXJzby50ZWNoIiwianRpIjoiM2Q3ZmUwMzFhYzk0NmRjMTA3YjAiLCJuYmYiOjE3NTU1NDg5MzYsInN1YiI6InVzZXJfMzFUVTFrcGtVNVZFWVFJTUFzaHpyVEprTVFmIn0.CGX8omx7T_KUpQz5HcHJzl49h3tBia5Kd4fPW1UeSVCDevBsLYkqtZdwNIIh6SxRWNuN4y6a1--03i1SUUlFuKiD5f3mmhLKF-AgbcjoL7M6zcMwVwwNHEbmOMjLTRt6ViS-uy4ik9B_zKvIg5d76g4s-8jk_mqPyYFlId0WvUcGmJ09HJAguZljKU9CCogKUaEIdLfBN1IDcEQUuCbMUPNM7lXCX2B8w7aXcSDjzSVSZv4DxI7UAIOu_muOT3QfswkfPZ_GYyoJ_LhnCoc24GObBDLZRQ-URXvkAr9nlc9KV4TQIumfSrBv_WtFechqHoX7a6MjoXbGhe3LyIB4bg"
+
+
+
+wilcar@wilcar:/mnt/c/Users/ortiz/Desktop/curso/NODE/chat-realtime$ turso db create
+Created group default at aws-us-east-1 in 713ms.
+Created database prompt-owlman at group default in 405ms.
+
+Start an interactive SQL shell with:
+
+   turso db shell prompt-owlman
+
+To see information about the database, including a connection URL, run:
+
+   turso db show prompt-owlman
+
+To get an authentication token for the database, run:
+
+   turso db tokens create prompt-owlman
+
+wilcar@wilcar:/mnt/c/Users/ortiz/Desktop/curso/NODE/chat-realtime$
+
+
+
+
+
+
+
+
+
+
+wilcar@wilcar:/mnt/c/Users/ortiz/Desktop/curso/NODE/chat-realtime$ turso db show prompt-owlman
+Name:               prompt-owlman
+URL:                libsql://prompt-owlman-wilcarortiz.aws-us-east-1.turso.io
+ID:                 5443350d-499b-44f1-90e6-88b4add7d8c4
+Group:              default
+Version:            tech-preview
+Locations:          aws-us-east-1
+Size:               0 B
+Archived:           No
+Bytes Synced:       0 B
+Is Schema:          No
+Delete Protection:  No
+
+Database Instances:
+NAME              TYPE        LOCATION
+aws-us-east-1     primary     aws-us-east-1
+wilcar@wilcar:/mnt/c/Users/ortiz/Desktop/curso/NODE/chat-realtime$
+
+
+
+
+    const getUsername = async () => {
+      const username = localStorage.getItem('username')
+      if (username) {
+        console.log(`User existed ${username}`)
+        return username
+      }
+
+      const res = await fetch('https://randomuser.me/api/?results=1')
+      const data = await res.json()
+      const name = `${data.results[0].name.first} ${data.results[0].name.last}`;
+      localStorage.setItem('username', name)
+      return name
+    }
